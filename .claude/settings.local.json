@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -m pip --version)",
+      "Bash(py --version)",
+      "Bash(py -m pip install python-dotenv)",
+      "Bash(py -3 -m pip --version)",
+      "Bash(py -3 -c \"import sys; print\\(sys.executable\\)\")",
+      "Bash(py -3 -m pip show google-genai python-dotenv)",
+      "Bash(py _make_icons.py)"
+    ]
+  }
+}

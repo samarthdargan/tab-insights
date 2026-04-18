@@ -1,0 +1,32 @@
+# Secrets - NEVER commit these
+.env
+.env.local
+*.key
+*.pem
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Node / Python
+node_modules/
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Build artifacts
+dist/
+build/
+*.zip
+
+# Logs
+*.log
+
+# Icon generation helper (not needed after first run)
+_make_icons.py

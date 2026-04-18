@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tab Insights</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ── Setup Screen ───────────────────────────────── -->
+  <div id="setup-screen">
+    <div class="setup-logo">⚡</div>
+    <h1 class="setup-title" id="setup-title">Tab Insights</h1>
+    <p class="setup-subtitle">Summarize your tab groups with Gemini AI</p>
+
+    <label class="field-label" for="api-key-input">Gemini API Key</label>
+    <div class="key-input-row">
+      <input type="password" id="api-key-input" placeholder="AIza..." autocomplete="off" spellcheck="false">
+      <button class="toggle-btn" id="toggle-visibility" title="Show / hide key">👁</button>
+    </div>
+    <p class="key-hint">
+      Free key at <a href="#" id="studio-link">aistudio.google.com</a> → Get API key
+    </p>
+    <button class="btn-primary" id="save-key-btn">Get Started</button>
+  </div>
+
+  <!-- ── Main Screen ────────────────────────────────── -->
+  <div id="main-screen" class="hidden">
+
+    <header>
+      <div class="header-left">
+        <button class="icon-btn hidden" id="back-btn" title="Back to groups">←</button>
+        <div class="header-icon">⚡</div>
+        <span class="header-title" id="header-title">Tab Insights</span>
+      </div>
+      <div class="header-right">
+        <span id="scope-badge" class="scope-badge hidden"></span>
+        <button class="icon-btn" id="settings-btn" title="API key settings">⚙</button>
+      </div>
+    </header>
+
+    <div class="error-banner hidden" id="error-banner"></div>
+
+    <!-- Loading -->
+    <div id="loading-state" class="loading-state hidden">
+      <div class="spinner"></div>
+      <span id="loading-label" class="loading-label">Loading…</span>
+    </div>
+
+    <!-- Group picker -->
+    <div id="group-list-screen" class="hidden">
+      <p class="picker-label">Choose a group to analyze</p>
+      <div id="group-list" class="group-list"></div>
+    </div>
+
+    <!-- No groups -->
+    <div id="no-groups-state" class="no-groups-state hidden">
+      <div class="no-groups-icon">⊞</div>
+      <p class="no-groups-title">No tab groups found</p>
+      <p class="no-groups-body">
+        Group your related tabs first, then open this extension to summarize or compare them.
+      </p>
+      <div class="no-groups-steps">
+        <div class="step"><span class="step-num">1</span>Right-click any tab → <strong>Add tab to new group</strong></div>
+        <div class="step"><span class="step-num">2</span>Drag related tabs into the group</div>
+        <div class="step"><span class="step-num">3</span>Open Tab Insights — your group will appear here</div>
+      </div>
+      <button class="btn-refresh" id="refresh-groups-btn">Check again</button>
+    </div>
+
+    <!-- Results: summary + chat -->
+    <div id="results-view" class="hidden">
+      <div class="summary-section">
+        <div class="summary-card">
+          <div class="summary-eyebrow" id="summary-eyebrow">Summary</div>
+          <div id="summary-text" class="summary-text"></div>
+        </div>
+      </div>
+      <div id="chat-section" class="chat-section">
+        <div id="chat-messages" class="chat-messages"></div>
+        <div class="chat-input-row">
+          <input type="text" id="chat-input" placeholder="Ask about these tabs…" maxlength="500" autocomplete="off">
+          <button id="send-btn" class="send-btn" title="Send (Enter)">↑</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
